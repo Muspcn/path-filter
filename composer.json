@@ -1,0 +1,47 @@
+{
+    "name": "qisen/path-filter",
+    "description": "按路径模式对嵌套数组做脱敏删除、整体替换与命中查询，规则编译成树后复用，耗时不随规则条数增长。",
+    "type": "library",
+    "keywords": [
+        "array",
+        "mask",
+        "desensitize",
+        "path",
+        "pattern",
+        "filter",
+        "dsl"
+    ],
+    "license": "Apache-2.0",
+    "authors": [
+        {
+            "name": "琦森",
+            "email": "admin@musp.cn"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Qisen\\PathFilter\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Qisen\\PathFilter\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "php tests/run.php",
+        "example": "php examples/mask-order.php"
+    },
+    "scripts-descriptions": {
+        "test": "运行零依赖测试套件",
+        "example": "运行脱敏示例"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

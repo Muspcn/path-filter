@@ -1,0 +1,10 @@
+# 仓库内统一以 LF 落盘，跨平台克隆时不再被 autocrlf 改写
+* text=auto eol=lf
+
+# 打包分发时剔除开发文件
+/.gitattributes export-ignore
+/.gitignore export-ignore
+/CHANGELOG.md export-ignore
+/examples export-ignore
+/tests export-ignore
+/.acceptance export-ignore
