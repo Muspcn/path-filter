@@ -25,16 +25,28 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
       - name: 运行测试套件
-        run: php tests/run.php
+        run: php tests/run.php 2>&1 | tee "test-log-php-${{ matrix.php }}.txt"
+      - name: 上传测试日志
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-log-php-${{ matrix.php }}
+          path: test-log-php-${{ matrix.php }}.txt
+          retention-days: 1
 
   merge-to-master:
-    name: 合并 dev 到 master
+    name: 合并 dev 到 master（提交信息携带测试日志）
     needs: test
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: 下载各版本测试日志
+        uses: actions/download-artifact@v4
+        with:
+          pattern: test-log-php-*
+          path: test-logs
+          merge-multiple: true
       - name: 合并并推送
         run: |
           git config user.name "github-actions[bot]"
@@ -44,5 +56,19 @@ jobs:
           else
             git checkout -B master
           fi
-          git merge --no-edit origin/dev
+          {
+            echo "合并 dev 到 master：自动测试全部通过"
+            echo
+            echo "触发提交：${GITHUB_SHA}"
+            echo
+            echo "测试日志："
+            for f in test-logs/test-log-php-*.txt; do
+              v=$(basename "$f" .txt)
+              v=${v#test-log-php-}
+              echo
+              echo "== PHP $v =="
+              cat "$f"
+            done
+          } > merge-message.txt
+          git merge --no-ff -F merge-message.txt origin/dev
           git push origin master
